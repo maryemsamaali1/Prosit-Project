@@ -44,6 +44,10 @@ public class CandidateController {
     public CandidateResponse findById(@Parameter(description = "Candidate id", example = "1") @PathVariable Long id) {
         return candidateService.findById(id);
     }
+    @GetMapping("/port")
+    public String getPort(@org.springframework.beans.factory.annotation.Value("${server.port}") String port) {
+        return "CANDIDAT (Random) -> Instance sur le port : " + port;
+    }
 
     @PostMapping
     @Operation(summary = "Create a candidate", description = "The address is optional and is created together with the candidate.")
